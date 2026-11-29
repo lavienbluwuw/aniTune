@@ -1,0 +1,804 @@
+@prefix : <http://example.org/anime#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<http://example.org/anime> a owl:Ontology ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+:anime a owl:Class ;
+    owl:disjointWith :animeSong, :agent, :genre, :character, :releaseSeason .
+
+:tvSeries a owl:Class ;
+    rdfs:subClassOf :anime .
+
+:animeMovie a owl:Class ;
+    rdfs:subClassOf :anime .
+
+:ova a owl:Class ;
+    rdfs:subClassOf :anime .
+
+:animeSong a owl:Class ;
+    owl:disjointWith :agent, :genre, :character, :releaseSeason .
+
+:openingTheme a owl:Class ;
+    rdfs:subClassOf :animeSong .
+
+:endingTheme a owl:Class ;
+    rdfs:subClassOf :animeSong .
+
+:insertSong a owl:Class ;
+    rdfs:subClassOf :animeSong .
+
+:agent a owl:Class ;
+    owl:disjointWith :genre, :character, :releaseSeason .
+
+:producer a owl:Class ;
+    rdfs:subClassOf :agent .
+
+:licensor a owl:Class ;
+    rdfs:subClassOf :agent .
+
+:musicArtist a owl:Class ;
+    rdfs:subClassOf :agent .
+
+:voiceActor a owl:Class ;
+    rdfs:subClassOf :agent .
+
+:studio a owl:Class ;
+    rdfs:subClassOf :agent .
+
+:genre a owl:Class ;
+    owl:disjointWith :character, :releaseSeason .
+
+:character a owl:Class ;
+    owl:disjointWith :releaseSeason .
+
+:releaseSeason a owl:Class .
+
+:hasGenre a owl:ObjectProperty ;
+    rdfs:domain :anime ;
+    rdfs:range :genre ;
+    owl:inverseOf :isGenreOf .
+
+:isGenreOf a owl:ObjectProperty ;
+    rdfs:domain :genre ;
+    rdfs:range :anime .
+
+:producedByStudio a owl:ObjectProperty ;
+    rdfs:domain :anime ;
+    rdfs:range :studio ;
+    owl:inverseOf :produced .
+
+:produced a owl:ObjectProperty ;
+    rdfs:domain :studio ;
+    rdfs:range :anime .
+
+:hasProducer a owl:ObjectProperty ;
+    rdfs:domain :anime ;
+    rdfs:range :producer ;
+    owl:inverseOf :isProducerOf .
+
+:isProducerOf a owl:ObjectProperty ;
+    rdfs:domain :producer ;
+    rdfs:range :anime .
+
+:licensedBy a owl:ObjectProperty ;
+    rdfs:domain :anime ;
+    rdfs:range :licensor ;
+    owl:inverseOf :licenses .
+
+:licenses a owl:ObjectProperty ;
+    rdfs:domain :licensor ;
+    rdfs:range :anime .
+
+:hasSong a owl:ObjectProperty ;
+    rdfs:domain :anime ;
+    rdfs:range :animeSong ;
+    owl:inverseOf :isSongOf .
+
+:isSongOf a owl:ObjectProperty ;
+    rdfs:domain :animeSong ;
+    rdfs:range :anime .
+
+:performedBy a owl:ObjectProperty ;
+    rdfs:domain :animeSong ;
+    rdfs:range :musicArtist ;
+    owl:inverseOf :performs .
+
+:performs a owl:ObjectProperty ;
+    rdfs:domain :musicArtist ;
+    rdfs:range :animeSong .
+
+:airedInSeason a owl:ObjectProperty ;
+    rdfs:domain :anime ;
+    rdfs:range :releaseSeason ;
+    owl:inverseOf :hasAiredAnime .
+
+:hasAiredAnime a owl:ObjectProperty ;
+    rdfs:domain :releaseSeason ;
+    rdfs:range :anime .
+
+:hasCharacter a owl:ObjectProperty ;
+    rdfs:domain :anime ;
+    rdfs:range :character ;
+    owl:inverseOf :isCharacterOf .
+
+:isCharacterOf a owl:ObjectProperty ;
+    rdfs:domain :character ;
+    rdfs:range :anime .
+
+:voicedBy a owl:ObjectProperty ;
+    rdfs:domain :character ;
+    rdfs:range :voiceActor ;
+    owl:inverseOf :voices .
+
+:voices a owl:ObjectProperty ;
+    rdfs:domain :voiceActor ;
+    rdfs:range :character .
+
+:creditedTo a owl:ObjectProperty ;
+    rdfs:domain :anime ;
+    rdfs:range :agent ;
+    owl:inverseOf :isCreditedIn .
+
+:isCreditedIn a owl:ObjectProperty ;
+    rdfs:domain :agent ;
+    rdfs:range :anime .
+
+:animeId a owl:DatatypeProperty ;
+    rdfs:domain :anime ;
+    rdfs:range xsd:integer .
+
+:hasTitle a owl:DatatypeProperty ;
+    rdfs:domain :anime ;
+    rdfs:range xsd:string .
+
+:hasEnglishTitle a owl:DatatypeProperty ;
+    rdfs:domain :anime ;
+    rdfs:range xsd:string .
+
+:hasOtherTitle a owl:DatatypeProperty ;
+    rdfs:domain :anime ;
+    rdfs:range xsd:string .
+
+:ratingScore a owl:DatatypeProperty ;
+    rdfs:domain :anime ;
+    rdfs:range xsd:decimal .
+
+:synopsis a owl:DatatypeProperty ;
+    rdfs:domain :anime ;
+    rdfs:range xsd:string .
+
+:episodeCount a owl:DatatypeProperty ;
+    rdfs:domain :anime ;
+    rdfs:range xsd:integer .
+
+:airedDate a owl:DatatypeProperty ;
+    rdfs:domain :anime ;
+    rdfs:range xsd:string .
+
+:airingStatus a owl:DatatypeProperty ;
+    rdfs:domain :anime ;
+    rdfs:range xsd:string .
+
+:sourceMaterial a owl:DatatypeProperty ;
+    rdfs:domain :anime ;
+    rdfs:range xsd:string .
+
+:duration a owl:DatatypeProperty ;
+    rdfs:domain :anime ;
+    rdfs:range xsd:string .
+
+:ageRating a owl:DatatypeProperty ;
+    rdfs:domain :anime ;
+    rdfs:range xsd:string .
+
+:scoreRank a owl:DatatypeProperty ;
+    rdfs:domain :anime ;
+    rdfs:range xsd:integer .
+
+:popularityRank a owl:DatatypeProperty ;
+    rdfs:domain :anime ;
+    rdfs:range xsd:integer .
+
+:favoritesCount a owl:DatatypeProperty ;
+    rdfs:domain :anime ;
+    rdfs:range xsd:integer .
+
+:scoredByCount a owl:DatatypeProperty ;
+    rdfs:domain :anime ;
+    rdfs:range xsd:integer .
+
+:membersCount a owl:DatatypeProperty ;
+    rdfs:domain :anime ;
+    rdfs:range xsd:integer .
+
+:songTitle a owl:DatatypeProperty ;
+    rdfs:domain :animeSong ;
+    rdfs:range xsd:string .
+
+:viewCount a owl:DatatypeProperty ;
+    rdfs:domain :animeSong ;
+    rdfs:range xsd:integer .
+
+:genreAction a :genre .
+:genreDrama a :genre .
+:genreComedy a :genre .
+:genreMusic a :genre .
+:genreSciFi a :genre .
+:genreSliceOfLife a :genre .
+:genreAdventure a :genre .
+:genreFantasy a :genre .
+:genreMecha a :genre .
+:genreHorror a :genre .
+:genreRomance a :genre .
+:genreMystery a :genre .
+:genreSports a :genre .
+
+:seasonFall2022 a :releaseSeason .
+:seasonSpring1998 a :releaseSeason .
+:seasonFall2020 a :releaseSeason .
+:seasonSpring2023 a :releaseSeason .
+:seasonSpring2009 a :releaseSeason .
+:seasonSummer1988 a :releaseSeason .
+:seasonFall2013 a :releaseSeason .
+:seasonWinter2019 a :releaseSeason .
+:seasonSummer2016 a :releaseSeason .
+
+:studioMappa a :studio .
+:studioCloverWorks a :studio .
+:studioSunrise a :studio .
+:studioBones a :studio .
+:studioToei a :studio .
+:studioKyoAni a :studio .
+:studioMadhouse a :studio .
+:studioWit a :studio .
+
+:agentAniplex a :agent .
+:agentCrunchyroll a :agent .
+:agentFunimation a :agent .
+:agentBandaiVisual a :agent .
+:agentSentai a :agent .
+:agentVizMedia a :agent .
+:agentNetflix a :agent .
+
+:artistKenshiYonezu a :musicArtist .
+:artistKessokuBand a :musicArtist .
+:artistEve a :musicArtist .
+:artistSeatbelts a :musicArtist .
+:artistYoasobi a :musicArtist .
+:artistRadwimps a :musicArtist .
+:artistLinkedHorizon a :musicArtist .
+:artistManWithAMission a :musicArtist .
+:artistLisa a :musicArtist .
+:artistJamProject a :musicArtist .
+:artistTk a :musicArtist .
+
+:vaKikunosukeToya a :voiceActor .
+:vaYoshinoAoyama a :voiceActor .
+:vaJunyaEnoki a :voiceActor .
+:vaKoichiYamadera a :voiceActor .
+:vaRieTakahashi a :voiceActor .
+:vaIkumiHasegawa a :voiceActor .
+:vaMamoruMiyano a :voiceActor .
+:vaKanaHanazawa a :voiceActor .
+:vaHiroshiKamiya a :voiceActor .
+:vaSaoriHayami a :voiceActor .
+:vaTomokazuSugita a :voiceActor .
+
+:charDenji a :character ; :voicedBy :vaKikunosukeToya .
+:charHitoriGoto a :character ; :voicedBy :vaYoshinoAoyama .
+:charYujiItadori a :character ; :voicedBy :vaJunyaEnoki .
+:charSpikeSpiegel a :character ; :voicedBy :vaKoichiYamadera .
+:charMegumin a :character ; :voicedBy :vaRieTakahashi .
+:charKitaIkuyo a :character ; :voicedBy :vaIkumiHasegawa .
+:charErenYeager a :character ; :voicedBy :vaHiroshiKamiya .
+:charLeviAckerman a :character ; :voicedBy :vaHiroshiKamiya .
+:charLightYagami a :character ; :voicedBy :vaMamoruMiyano .
+:charLelouch a :character ; :voicedBy :vaMamoruMiyano .
+:charSaitama a :character ; :voicedBy :vaKanaHanazawa .
+:charNaruto a :character .
+
+:songKickBack a :openingTheme ;
+    :songTitle "KICK BACK" ;
+    :viewCount 185000000 ;
+    :performedBy :artistKenshiYonezu .
+
+:songSeishunComplex a :openingTheme ;
+    :songTitle "Seishun Complex" ;
+    :viewCount 42000000 ;
+    :performedBy :artistKessokuBand .
+
+:songKaikaiKitan a :openingTheme ;
+    :songTitle "Kaikai Kitan" ;
+    :viewCount 390000000 ;
+    :performedBy :artistEve .
+
+:songTank a :openingTheme ;
+    :songTitle "Tank!" ;
+    :viewCount 95000000 ;
+    :performedBy :artistSeatbelts .
+
+:songIdol a :openingTheme ;
+    :songTitle "Idol" ;
+    :viewCount 540000000 ;
+    :performedBy :artistYoasobi .
+
+:songGurenNoYumiya a :openingTheme ;
+    :songTitle "Guren no Yumiya" ;
+    :viewCount 150000000 ;
+    :performedBy :artistLinkedHorizon .
+
+:songAgain a :openingTheme ;
+    :songTitle "again" ;
+    :viewCount 60000000 ;
+    :performedBy :artistManWithAMission .
+
+:songTheHero a :endingTheme ;
+    :songTitle "THE HERO!!" ;
+    :viewCount 40000000 ;
+    :performedBy :artistJamProject .
+
+:songUnravel a :openingTheme ;
+    :songTitle "unravel" ;
+    :viewCount 220000000 ;
+    :performedBy :artistTk .
+
+:songFromTheEdge a :openingTheme ;
+    :songTitle "From the Edge" ;
+    :viewCount 55000000 ;
+    :performedBy :artistLisa .
+
+:anime1 a :tvSeries ;
+    :animeId 1 ;
+    :hasTitle "Cowboy Bebop" ;
+    :hasEnglishTitle "Cowboy Bebop" ;
+    :hasOtherTitle "カウボーイビバップ" ;
+    :ratingScore 8.75 ;
+    :episodeCount 26 ;
+    :airedDate "Apr 3, 1998 to Apr 24, 1999" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Original" ;
+    :duration "24 min per ep" ;
+    :ageRating "R - 17+ (violence & profanity)" ;
+    :scoreRank 43 ;
+    :popularityRank 43 ;
+    :favoritesCount 78525 ;
+    :scoredByCount 914193 ;
+    :membersCount 1771505 ;
+    :producedByStudio :studioSunrise ;
+    :hasProducer :agentBandaiVisual ;
+    :licensedBy :agentFunimation ;
+    :hasGenre :genreAction, :genreSciFi ;
+    :airedInSeason :seasonSpring1998 ;
+    :hasCharacter :charSpikeSpiegel ;
+    :hasSong :songTank .
+
+:anime5114 a :tvSeries ;
+    :animeId 5114 ;
+    :hasTitle "Fullmetal Alchemist: Brotherhood" ;
+    :hasEnglishTitle "Fullmetal Alchemist: Brotherhood" ;
+    :hasOtherTitle "鋼の錬金術師 FULLMETAL ALCHEMIST" ;
+    :ratingScore 9.10 ;
+    :episodeCount 64 ;
+    :airedDate "Apr 5, 2009 to Jul 4, 2010" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Manga" ;
+    :duration "24 min per ep" ;
+    :ageRating "R - 17+ (violence & profanity)" ;
+    :scoreRank 1 ;
+    :popularityRank 3 ;
+    :favoritesCount 217606 ;
+    :scoredByCount 2037075 ;
+    :membersCount 3206018 ;
+    :producedByStudio :studioBones ;
+    :hasProducer :agentAniplex ;
+    :licensedBy :agentFunimation ;
+    :hasGenre :genreAction, :genreAdventure, :genreDrama, :genreFantasy ;
+    :airedInSeason :seasonSpring2009 .
+
+:anime44511 a :tvSeries ;
+    :animeId 44511 ;
+    :hasTitle "Chainsaw Man" ;
+    :hasEnglishTitle "Chainsaw Man" ;
+    :hasOtherTitle "チェンソーマン" ;
+    :ratingScore 8.53 ;
+    :episodeCount 12 ;
+    :airedDate "Oct 12, 2022 to Dec 28, 2022" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Manga" ;
+    :duration "24 min per ep" ;
+    :ageRating "R - 17+ (violence & profanity)" ;
+    :scoreRank 115 ;
+    :popularityRank 15 ;
+    :favoritesCount 51200 ;
+    :scoredByCount 890000 ;
+    :membersCount 1450000 ;
+    :producedByStudio :studioMappa ;
+    :licensedBy :agentCrunchyroll ;
+    :hasGenre :genreAction, :genreDrama ;
+    :airedInSeason :seasonFall2022 ;
+    :hasCharacter :charDenji ;
+    :hasSong :songKickBack .
+
+:anime47917 a :tvSeries ;
+    :animeId 47917 ;
+    :hasTitle "Bocchi the Rock!" ;
+    :hasEnglishTitle "Bocchi the Rock!" ;
+    :hasOtherTitle "ぼっち・ざ・ろっく！" ;
+    :ratingScore 8.79 ;
+    :episodeCount 12 ;
+    :airedDate "Oct 9, 2022 to Dec 25, 2022" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "4-koma manga" ;
+    :duration "23 min per ep" ;
+    :ageRating "PG-13 - Teens 13 or older" ;
+    :scoreRank 34 ;
+    :popularityRank 88 ;
+    :favoritesCount 38000 ;
+    :scoredByCount 410000 ;
+    :membersCount 690000 ;
+    :producedByStudio :studioCloverWorks ;
+    :hasProducer :agentAniplex ;
+    :licensedBy :agentCrunchyroll ;
+    :hasGenre :genreComedy, :genreMusic ;
+    :airedInSeason :seasonFall2022 ;
+    :hasCharacter :charHitoriGoto, :charKitaIkuyo ;
+    :hasSong :songSeishunComplex .
+
+:anime40748 a :tvSeries ;
+    :animeId 40748 ;
+    :hasTitle "Jujutsu Kaisen" ;
+    :hasEnglishTitle "Jujutsu Kaisen" ;
+    :hasOtherTitle "呪術廻戦" ;
+    :ratingScore 8.62 ;
+    :episodeCount 24 ;
+    :airedDate "Oct 3, 2020 to Mar 27, 2021" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Manga" ;
+    :duration "23 min per ep" ;
+    :ageRating "R - 17+ (violence & profanity)" ;
+    :scoreRank 80 ;
+    :popularityRank 6 ;
+    :favoritesCount 92000 ;
+    :scoredByCount 1520000 ;
+    :membersCount 2350000 ;
+    :producedByStudio :studioMappa ;
+    :licensedBy :agentCrunchyroll ;
+    :hasGenre :genreAction ;
+    :airedInSeason :seasonFall2020 ;
+    :hasCharacter :charYujiItadori ;
+    :hasSong :songKaikaiKitan .
+
+:anime38040 a :animeMovie ;
+    :animeId 38040 ;
+    :hasTitle "Kono Subarashii Sekai ni Shukufuku wo!: Kurenai Densetsu" ;
+    :hasEnglishTitle "KonoSuba: God's Blessing on This Wonderful World! Legend of Crimson" ;
+    :hasOtherTitle "映画 この素晴らしい世界に祝福を！紅伝説" ;
+    :ratingScore 8.45 ;
+    :episodeCount 1 ;
+    :airedDate "Aug 30, 2019" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Light novel" ;
+    :duration "1 hr 30 min" ;
+    :ageRating "PG-13 - Teens 13 or older" ;
+    :scoreRank 155 ;
+    :popularityRank 210 ;
+    :favoritesCount 12500 ;
+    :scoredByCount 510000 ;
+    :membersCount 890000 ;
+    :hasGenre :genreComedy ;
+    :hasCharacter :charMegumin .
+
+:anime16498 a :tvSeries ;
+    :animeId 16498 ;
+    :hasTitle "Shingeki no Kyojin" ;
+    :hasEnglishTitle "Attack on Titan" ;
+    :ratingScore 8.54 ;
+    :episodeCount 25 ;
+    :airedDate "Apr 7, 2013 to Sep 29, 2013" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Manga" ;
+    :duration "24 min per ep" ;
+    :ageRating "R - 17+ (violence & profanity)" ;
+    :scoreRank 95 ;
+    :popularityRank 1 ;
+    :favoritesCount 150000 ;
+    :scoredByCount 2800000 ;
+    :membersCount 3800000 ;
+    :producedByStudio :studioWit ;
+    :licensedBy :agentFunimation ;
+    :hasGenre :genreAction, :genreDrama ;
+    :airedInSeason :seasonFall2013 ;
+    :hasCharacter :charErenYeager, :charLeviAckerman ;
+    :hasSong :songGurenNoYumiya .
+
+:anime1535 a :tvSeries ;
+    :animeId 1535 ;
+    :hasTitle "Death Note" ;
+    :hasEnglishTitle "Death Note" ;
+    :ratingScore 8.62 ;
+    :episodeCount 37 ;
+    :airedDate "Oct 4, 2006 to Jun 27, 2007" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Manga" ;
+    :duration "23 min per ep" ;
+    :ageRating "R - 17+ (violence & profanity)" ;
+    :scoreRank 75 ;
+    :popularityRank 2 ;
+    :favoritesCount 190000 ;
+    :scoredByCount 3000000 ;
+    :membersCount 3900000 ;
+    :producedByStudio :studioMadhouse ;
+    :licensedBy :agentVizMedia ;
+    :hasGenre :genreMystery, :genreHorror ;
+    :hasCharacter :charLightYagami .
+
+:anime1575 a :tvSeries ;
+    :animeId 1575 ;
+    :hasTitle "Code Geass: Hangyaku no Lelouch" ;
+    :hasEnglishTitle "Code Geass: Lelouch of the Rebellion" ;
+    :ratingScore 8.70 ;
+    :episodeCount 25 ;
+    :airedDate "Oct 6, 2006 to Jul 29, 2007" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Original" ;
+    :duration "24 min per ep" ;
+    :ageRating "PG-13 - Teens 13 or older" ;
+    :scoreRank 29 ;
+    :popularityRank 25 ;
+    :favoritesCount 100000 ;
+    :scoredByCount 1500000 ;
+    :membersCount 2000000 ;
+    :producedByStudio :studioSunrise ;
+    :licensedBy :agentBandaiVisual ;
+    :hasGenre :genreMecha, :genreDrama ;
+    :hasCharacter :charLelouch .
+
+:anime20 a :tvSeries ;
+    :animeId 20 ;
+    :hasTitle "Naruto" ;
+    :hasEnglishTitle "Naruto" ;
+    :ratingScore 7.97 ;
+    :episodeCount 220 ;
+    :airedDate "Oct 3, 2002 to Feb 8, 2007" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Manga" ;
+    :duration "23 min per ep" ;
+    :ageRating "PG-13 - Teens 13 or older" ;
+    :scoreRank 650 ;
+    :popularityRank 8 ;
+    :favoritesCount 90000 ;
+    :scoredByCount 2000000 ;
+    :membersCount 2900000 ;
+    :producedByStudio :studioToei ;
+    :licensedBy :agentVizMedia ;
+    :hasGenre :genreAction, :genreAdventure ;
+    :hasCharacter :charNaruto .
+
+:anime370 a :animeMovie ;
+    :animeId 370 ;
+    :hasTitle "Kimi no Na wa." ;
+    :hasEnglishTitle "Your Name." ;
+    :ratingScore 8.84 ;
+    :episodeCount 1 ;
+    :airedDate "Aug 26, 2016" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Original" ;
+    :duration "1 hr 46 min" ;
+    :ageRating "PG-13 - Teens 13 or older" ;
+    :scoreRank 10 ;
+    :popularityRank 5 ;
+    :favoritesCount 185000 ;
+    :scoredByCount 1800000 ;
+    :membersCount 2200000 ;
+    :licensedBy :agentFunimation ;
+    :hasGenre :genreRomance, :genreDrama ;
+    :airedInSeason :seasonSummer2016 .
+
+:anime38000 a :tvSeries ;
+    :animeId 38000 ;
+    :hasTitle "Kimetsu no Yaiba" ;
+    :hasEnglishTitle "Demon Slayer" ;
+    :ratingScore 8.50 ;
+    :episodeCount 26 ;
+    :airedDate "Apr 6, 2019 to Sep 28, 2019" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Manga" ;
+    :duration "23 min per ep" ;
+    :ageRating "R - 17+ (violence & profanity)" ;
+    :scoreRank 90 ;
+    :popularityRank 7 ;
+    :favoritesCount 140000 ;
+    :scoredByCount 2100000 ;
+    :membersCount 2800000 ;
+    :producedByStudio :studioWit ;
+    :licensedBy :agentCrunchyroll ;
+    :hasGenre :genreAction, :genreFantasy ;
+    :airedInSeason :seasonWinter2019 .
+
+:anime30276 a :tvSeries ;
+    :animeId 30276 ;
+    :hasTitle "One Punch Man" ;
+    :hasEnglishTitle "One Punch Man" ;
+    :ratingScore 8.51 ;
+    :episodeCount 12 ;
+    :airedDate "Oct 5, 2015 to Dec 21, 2015" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Web manga" ;
+    :duration "24 min per ep" ;
+    :ageRating "R - 17+ (violence & profanity)" ;
+    :scoreRank 100 ;
+    :popularityRank 20 ;
+    :favoritesCount 85000 ;
+    :scoredByCount 1900000 ;
+    :membersCount 2600000 ;
+    :producedByStudio :studioMadhouse ;
+    :licensedBy :agentVizMedia ;
+    :hasGenre :genreAction, :genreComedy ;
+    :hasCharacter :charSaitama .
+
+:anime9253 a :tvSeries ;
+    :animeId 9253 ;
+    :hasTitle "Steins;Gate" ;
+    :hasEnglishTitle "Steins;Gate" ;
+    :ratingScore 9.07 ;
+    :episodeCount 24 ;
+    :airedDate "Apr 6, 2011 to Sep 14, 2011" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Visual novel" ;
+    :duration "24 min per ep" ;
+    :ageRating "PG-13 - Teens 13 or older" ;
+    :scoreRank 2 ;
+    :popularityRank 13 ;
+    :favoritesCount 160000 ;
+    :scoredByCount 1300000 ;
+    :membersCount 2400000 ;
+    :producedByStudio :studioMadhouse ;
+    :licensedBy :agentFunimation ;
+    :hasGenre :genreSciFi, :genreMystery .
+
+:anime11061 a :tvSeries ;
+    :animeId 11061 ;
+    :hasTitle "Hunter x Hunter (2011)" ;
+    :hasEnglishTitle "Hunter x Hunter" ;
+    :ratingScore 9.04 ;
+    :episodeCount 148 ;
+    :airedDate "Oct 2, 2011 to Sep 24, 2014" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Manga" ;
+    :duration "23 min per ep" ;
+    :ageRating "PG-13 - Teens 13 or older" ;
+    :scoreRank 4 ;
+    :popularityRank 10 ;
+    :favoritesCount 175000 ;
+    :scoredByCount 1700000 ;
+    :membersCount 2500000 ;
+    :producedByStudio :studioMadhouse ;
+    :licensedBy :agentVizMedia ;
+    :hasGenre :genreAction, :genreAdventure .
+
+:anime33352 a :tvSeries ;
+    :animeId 33352 ;
+    :hasTitle "Violet Evergarden" ;
+    :hasEnglishTitle "Violet Evergarden" ;
+    :ratingScore 8.67 ;
+    :episodeCount 13 ;
+    :airedDate "Jan 11, 2018 to Apr 5, 2018" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Light novel" ;
+    :duration "24 min per ep" ;
+    :ageRating "PG-13 - Teens 13 or older" ;
+    :scoreRank 22 ;
+    :popularityRank 180 ;
+    :favoritesCount 70000 ;
+    :scoredByCount 600000 ;
+    :membersCount 1100000 ;
+    :producedByStudio :studioKyoAni ;
+    :licensedBy :agentNetflix ;
+    :hasGenre :genreDrama, :genreSliceOfLife .
+
+:anime20583 a :tvSeries ;
+    :animeId 20583 ;
+    :hasTitle "Haikyuu!!" ;
+    :hasEnglishTitle "Haikyu!!" ;
+    :ratingScore 8.41 ;
+    :episodeCount 25 ;
+    :airedDate "Apr 6, 2014 to Sep 21, 2014" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Manga" ;
+    :duration "24 min per ep" ;
+    :ageRating "PG-13 - Teens 13 or older" ;
+    :scoreRank 125 ;
+    :popularityRank 60 ;
+    :favoritesCount 60000 ;
+    :scoredByCount 800000 ;
+    :membersCount 1300000 ;
+    :producedByStudio :studioMadhouse ;
+    :licensedBy :agentSentai ;
+    :hasGenre :genreSports, :genreComedy .
+
+:anime32182 a :tvSeries ;
+    :animeId 32182 ;
+    :hasTitle "Mob Psycho 100" ;
+    :hasEnglishTitle "Mob Psycho 100" ;
+    :ratingScore 8.63 ;
+    :episodeCount 12 ;
+    :airedDate "Jul 12, 2016 to Sep 27, 2016" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Web manga" ;
+    :duration "24 min per ep" ;
+    :ageRating "PG-13 - Teens 13 or older" ;
+    :scoreRank 55 ;
+    :popularityRank 150 ;
+    :favoritesCount 50000 ;
+    :scoredByCount 700000 ;
+    :membersCount 1200000 ;
+    :producedByStudio :studioBones ;
+    :licensedBy :agentFunimation ;
+    :hasGenre :genreAction, :genreComedy ;
+    :airedInSeason :seasonSummer2016 .
+
+:anime31240 a :tvSeries ;
+    :animeId 31240 ;
+    :hasTitle "Re:Zero kara Hajimeru Isekai Seikatsu" ;
+    :hasEnglishTitle "Re:ZERO -Starting Life in Another World-" ;
+    :ratingScore 8.26 ;
+    :episodeCount 25 ;
+    :airedDate "Apr 4, 2016 to Sep 19, 2016" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Light novel" ;
+    :duration "24 min per ep" ;
+    :ageRating "R - 17+ (violence & profanity)" ;
+    :scoreRank 220 ;
+    :popularityRank 30 ;
+    :favoritesCount 95000 ;
+    :scoredByCount 1400000 ;
+    :membersCount 2000000 ;
+    :producedByStudio :studioWit ;
+    :licensedBy :agentCrunchyroll ;
+    :hasGenre :genreFantasy, :genreDrama ;
+    :airedInSeason :seasonSummer2016 .
+
+:anime34599 a :tvSeries ;
+    :animeId 34599 ;
+    :hasTitle "Made in Abyss" ;
+    :hasEnglishTitle "Made in Abyss" ;
+    :ratingScore 8.68 ;
+    :episodeCount 13 ;
+    :airedDate "Jul 7, 2017 to Sep 29, 2017" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Manga" ;
+    :duration "25 min per ep" ;
+    :ageRating "R - 17+ (violence & profanity)" ;
+    :scoreRank 17 ;
+    :popularityRank 200 ;
+    :favoritesCount 65000 ;
+    :scoredByCount 650000 ;
+    :membersCount 1150000 ;
+    :producedByStudio :studioKyoAni ;
+    :licensedBy :agentSentai ;
+    :hasGenre :genreAdventure, :genreFantasy .
+
+:anime50265 a :tvSeries ;
+    :animeId 50265 ;
+    :hasTitle "Spy x Family" ;
+    :hasEnglishTitle "Spy x Family" ;
+    :ratingScore 8.63 ;
+    :episodeCount 12 ;
+    :airedDate "Apr 9, 2022 to Jun 25, 2022" ;
+    :airingStatus "Finished Airing" ;
+    :sourceMaterial "Manga" ;
+    :duration "23 min per ep" ;
+    :ageRating "PG-13 - Teens 13 or older" ;
+    :scoreRank 56 ;
+    :popularityRank 9 ;
+    :favoritesCount 120000 ;
+    :scoredByCount 1200000 ;
+    :membersCount 1900000 ;
+    :producedByStudio :studioWit ;
+    :licensedBy :agentCrunchyroll ;
+    :hasGenre :genreComedy, :genreAction .

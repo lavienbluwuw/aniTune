@@ -1,0 +1,566 @@
+Qc 1 
+
+Anime apa saja yang diproduksi oleh studio MAPPA
+beserta skor rating dan jumlah episodenya?
+
+PREFIX : <http://example.org/anime#>
+CONSTRUCT {
+    ?anime :producedByStudio :studioMappa ;
+           :hasTitle ?title ;
+           :ratingScore ?score ;
+           :episodeCount ?episodes .
+}
+WHERE {
+    ?anime :producedByStudio :studioMappa ;
+           :hasTitle ?title ;
+           :ratingScore ?score ;
+           :episodeCount ?episodes .
+}
+
+result : 
+{
+  "head": {
+    "vars": [
+      "subject",
+      "predicate",
+      "object"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "subject": {
+          "type": "uri",
+          "value": "http://example.org/anime#anime44511"
+        },
+        "predicate": {
+          "type": "uri",
+          "value": "http://example.org/anime#producedByStudio"
+        },
+        "object": {
+          "type": "uri",
+          "value": "http://example.org/anime#studioMappa"
+        }
+      },
+      {
+        "subject": {
+          "type": "uri",
+          "value": "http://example.org/anime#anime44511"
+        },
+        "predicate": {
+          "type": "uri",
+          "value": "http://example.org/anime#hasTitle"
+        },
+        "object": {
+          "type": "literal",
+          "value": "Chainsaw Man"
+        }
+      },
+      {
+        "subject": {
+          "type": "uri",
+          "value": "http://example.org/anime#anime44511"
+        },
+        "predicate": {
+          "type": "uri",
+          "value": "http://example.org/anime#ratingScore"
+        },
+        "object": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "8.53"
+        }
+      },
+      {
+        "subject": {
+          "type": "uri",
+          "value": "http://example.org/anime#anime44511"
+        },
+        "predicate": {
+          "type": "uri",
+          "value": "http://example.org/anime#episodeCount"
+        },
+        "object": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "12"
+        }
+      },
+      {
+        "subject": {
+          "type": "uri",
+          "value": "http://example.org/anime#anime40748"
+        },
+        "predicate": {
+          "type": "uri",
+          "value": "http://example.org/anime#producedByStudio"
+        },
+        "object": {
+          "type": "uri",
+          "value": "http://example.org/anime#studioMappa"
+        }
+      },
+      {
+        "subject": {
+          "type": "uri",
+          "value": "http://example.org/anime#anime40748"
+        },
+        "predicate": {
+          "type": "uri",
+          "value": "http://example.org/anime#hasTitle"
+        },
+        "object": {
+          "type": "literal",
+          "value": "Jujutsu Kaisen"
+        }
+      },
+      {
+        "subject": {
+          "type": "uri",
+          "value": "http://example.org/anime#anime40748"
+        },
+        "predicate": {
+          "type": "uri",
+          "value": "http://example.org/anime#ratingScore"
+        },
+        "object": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "8.62"
+        }
+      },
+      {
+        "subject": {
+          "type": "uri",
+          "value": "http://example.org/anime#anime40748"
+        },
+        "predicate": {
+          "type": "uri",
+          "value": "http://example.org/anime#episodeCount"
+        },
+        "object": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "24"
+        }
+      }
+    ]
+  }
+}
+
+Qc 2
+
+Anime apa saja yang memiliki genre Action dan skor rating di atas 8.5?
+
+PREFIX : <http://example.org/anime#>
+CONSTRUCT {
+    ?anime :hasGenre :genreAction ;
+           :hasTitle ?title ;
+           :ratingScore ?score .
+}
+WHERE {
+    ?anime :hasGenre :genreAction ;
+           :hasTitle ?title ;
+           :ratingScore ?score .
+    FILTER(?score > 8.5)
+}
+
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+	xmlns="http://example.org/anime#"
+	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+	xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+	xmlns:rdf4j="http://rdf4j.org/schema/rdf4j#"
+	xmlns:sesame="http://www.openrdf.org/schema/sesame#"
+	xmlns:owl="http://www.w3.org/2002/07/owl#"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+	xmlns:fn="http://www.w3.org/2005/xpath-functions#">
+
+<rdf:Description rdf:about="http://example.org/anime#anime1">
+	<hasGenre rdf:resource="http://example.org/anime#genreAction"/>
+	<hasTitle>Cowboy Bebop</hasTitle>
+	<ratingScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.75</ratingScore>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://example.org/anime#anime5114">
+	<hasGenre rdf:resource="http://example.org/anime#genreAction"/>
+	<hasTitle>Fullmetal Alchemist: Brotherhood</hasTitle>
+	<ratingScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.10</ratingScore>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://example.org/anime#anime44511">
+	<hasGenre rdf:resource="http://example.org/anime#genreAction"/>
+	<hasTitle>Chainsaw Man</hasTitle>
+	<ratingScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.53</ratingScore>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://example.org/anime#anime40748">
+	<hasGenre rdf:resource="http://example.org/anime#genreAction"/>
+	<hasTitle>Jujutsu Kaisen</hasTitle>
+	<ratingScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.62</ratingScore>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://example.org/anime#anime16498">
+	<hasGenre rdf:resource="http://example.org/anime#genreAction"/>
+	<hasTitle>Shingeki no Kyojin</hasTitle>
+	<ratingScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.54</ratingScore>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://example.org/anime#anime30276">
+	<hasGenre rdf:resource="http://example.org/anime#genreAction"/>
+	<hasTitle>One Punch Man</hasTitle>
+	<ratingScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.51</ratingScore>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://example.org/anime#anime11061">
+	<hasGenre rdf:resource="http://example.org/anime#genreAction"/>
+	<hasTitle>Hunter x Hunter (2011)</hasTitle>
+	<ratingScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.04</ratingScore>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://example.org/anime#anime32182">
+	<hasGenre rdf:resource="http://example.org/anime#genreAction"/>
+	<hasTitle>Mob Psycho 100</hasTitle>
+	<ratingScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.63</ratingScore>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://example.org/anime#anime50265">
+	<hasGenre rdf:resource="http://example.org/anime#genreAction"/>
+	<hasTitle>Spy x Family</hasTitle>
+	<ratingScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.63</ratingScore>
+</rdf:Description>
+
+</rdf:RDF>
+
+
+Qc 3
+
+Anime bertipe tvSeries apa saja yang diadaptasi dari sumber materi (sourceMaterial) berupa Manga dan memiliki lebih dari 12 episode?
+
+PREFIX : <http://example.org/anime#>
+CONSTRUCT {
+    ?anime a :tvSeries ;
+           :sourceMaterial "Manga" ;
+           :hasTitle ?title ;
+           :episodeCount ?episodes .
+}
+WHERE {
+    ?anime a :tvSeries ;
+           :sourceMaterial "Manga" ;
+           :hasTitle ?title ;
+           :episodeCount ?episodes .
+    FILTER(?episodes > 12)
+}
+
+subject,"predicate","object"
+http://example.org/anime#anime5114,"http://www.w3.org/1999/02/22-rdf-syntax-ns#type","http://example.org/anime#tvSeries"
+http://example.org/anime#anime5114,"http://example.org/anime#sourceMaterial","Manga"
+http://example.org/anime#anime5114,"http://example.org/anime#hasTitle","Fullmetal Alchemist: Brotherhood"
+http://example.org/anime#anime5114,"http://example.org/anime#episodeCount","64"
+http://example.org/anime#anime40748,"http://www.w3.org/1999/02/22-rdf-syntax-ns#type","http://example.org/anime#tvSeries"
+http://example.org/anime#anime40748,"http://example.org/anime#sourceMaterial","Manga"
+http://example.org/anime#anime40748,"http://example.org/anime#hasTitle","Jujutsu Kaisen"
+http://example.org/anime#anime40748,"http://example.org/anime#episodeCount","24"
+http://example.org/anime#anime16498,"http://www.w3.org/1999/02/22-rdf-syntax-ns#type","http://example.org/anime#tvSeries"
+http://example.org/anime#anime16498,"http://example.org/anime#sourceMaterial","Manga"
+http://example.org/anime#anime16498,"http://example.org/anime#hasTitle","Shingeki no Kyojin"
+http://example.org/anime#anime16498,"http://example.org/anime#episodeCount","25"
+http://example.org/anime#anime1535,"http://www.w3.org/1999/02/22-rdf-syntax-ns#type","http://example.org/anime#tvSeries"
+http://example.org/anime#anime1535,"http://example.org/anime#sourceMaterial","Manga"
+http://example.org/anime#anime1535,"http://example.org/anime#hasTitle","Death Note"
+http://example.org/anime#anime1535,"http://example.org/anime#episodeCount","37"
+http://example.org/anime#anime20,"http://www.w3.org/1999/02/22-rdf-syntax-ns#type","http://example.org/anime#tvSeries"
+http://example.org/anime#anime20,"http://example.org/anime#sourceMaterial","Manga"
+http://example.org/anime#anime20,"http://example.org/anime#hasTitle","Naruto"
+http://example.org/anime#anime20,"http://example.org/anime#episodeCount","220"
+http://example.org/anime#anime38000,"http://www.w3.org/1999/02/22-rdf-syntax-ns#type","http://example.org/anime#tvSeries"
+http://example.org/anime#anime38000,"http://example.org/anime#sourceMaterial","Manga"
+http://example.org/anime#anime38000,"http://example.org/anime#hasTitle","Kimetsu no Yaiba"
+http://example.org/anime#anime38000,"http://example.org/anime#episodeCount","26"
+http://example.org/anime#anime11061,"http://www.w3.org/1999/02/22-rdf-syntax-ns#type","http://example.org/anime#tvSeries"
+http://example.org/anime#anime11061,"http://example.org/anime#sourceMaterial","Manga"
+http://example.org/anime#anime11061,"http://example.org/anime#hasTitle","Hunter x Hunter (2011)"
+http://example.org/anime#anime11061,"http://example.org/anime#episodeCount","148"
+http://example.org/anime#anime20583,"http://www.w3.org/1999/02/22-rdf-syntax-ns#type","http://example.org/anime#tvSeries"
+http://example.org/anime#anime20583,"http://example.org/anime#sourceMaterial","Manga"
+http://example.org/anime#anime20583,"http://example.org/anime#hasTitle","Haikyuu!!"
+http://example.org/anime#anime20583,"http://example.org/anime#episodeCount","25"
+http://example.org/anime#anime34599,"http://www.w3.org/1999/02/22-rdf-syntax-ns#type","http://example.org/anime#tvSeries"
+http://example.org/anime#anime34599,"http://example.org/anime#sourceMaterial","Manga"
+http://example.org/anime#anime34599,"http://example.org/anime#hasTitle","Made in Abyss"
+http://example.org/anime#anime34599,"http://example.org/anime#episodeCount","13"
+
+
+Qc 4
+
+Anime apa saja yang dirilis pada musim Fall 2022 beserta studio animasi yang memproduksinya?
+
+PREFIX : <http://example.org/anime#>
+SELECT ?title ?studio WHERE {
+    ?anime :airedInSeason :seasonFall2022 ;
+           :hasTitle ?title ;
+           :producedByStudio ?studio .
+}
+
+title,"studio"
+Chainsaw Man,"http://example.org/anime#studioMappa"
+Bocchi the Rock!,"http://example.org/anime#studioCloverWorks"
+
+Qc 5
+
+Anime apa saja yang dilisensikan oleh Crunchyroll dan berstatus Finished Airing?
+
+PREFIX : <http://example.org/anime#>
+SELECT ?title ?status WHERE {
+    ?anime :licensedBy :agentCrunchyroll ;
+           :airingStatus "Finished Airing" ;
+           :hasTitle ?title ;
+           :airingStatus ?status .
+}
+
+title,status
+Chainsaw Man,Finished Airing
+Bocchi the Rock!,Finished Airing
+Jujutsu Kaisen,Finished Airing
+Kimetsu no Yaiba,Finished Airing
+Re:Zero kara Hajimeru Isekai Seikatsu,Finished Airing
+Spy x Family,Finished Airing
+
+
+Qc 6
+
+Anime bertipe animeMovie apa saja yang memiliki genre Comedy beserta peringkat popularitasnya?
+
+PREFIX : <http://example.org/anime#>
+SELECT ?title ?popularity WHERE {
+    ?anime a :animeMovie ;
+           :hasGenre :genreComedy ;
+           :hasTitle ?title ;
+           :popularityRank ?popularity .
+}
+
+title,popularity
+Kono Subarashii Sekai ni Shukufuku wo!: Kurenai Densetsu,210
+
+
+Qc 7
+
+Anime apa saja yang memiliki batas usia PG-13 dan jumlah anggota (membersCount) lebih dari 500.000?
+
+PREFIX : <http://example.org/anime#>
+SELECT ?title ?members WHERE {
+    ?anime :hasTitle ?title ;
+           :ageRating ?rating ;
+           :membersCount ?members .
+    FILTER(CONTAINS(?rating, "PG-13") && ?members > 500000)
+}
+
+title,members
+Bocchi the Rock!,690000
+Kono Subarashii Sekai ni Shukufuku wo!: Kurenai Densetsu,890000
+Code Geass: Hangyaku no Lelouch,2000000
+Naruto,2900000
+Kimi no Na wa.,2200000
+Steins Gate,2400000
+Hunter x Hunter (2011),2500000
+Violet Evergarden,1100000
+Haikyuu!!,1300000
+Mob Psycho 100,1200000
+Spy x Family,1900000
+
+
+Qc 8
+
+Anime apa saja yang diproduseri oleh Aniplex beserta judul bahasa Inggris dan skornya?
+
+PREFIX : <http://example.org/anime#>
+SELECT ?engTitle ?score WHERE {
+    ?anime :hasProducer :agentAniplex ;
+           :hasEnglishTitle ?engTitle ;
+           :ratingScore ?score .
+}
+
+engTitle,score
+Fullmetal Alchemist: Brotherhood,9.1
+Bocchi the Rock!,8.79
+
+
+Qc 9
+
+Anime dengan sumber materi Original apa saja yang masuk dalam peringkat 100 besar skor tertinggi (scoreRank <= 100)?
+
+PREFIX : <http://example.org/anime#>
+SELECT ?title ?rank WHERE {
+    ?anime :sourceMaterial "Original" ;
+           :hasTitle ?title ;
+           :scoreRank ?rank .
+    FILTER(?rank <= 100)
+}
+
+title,rank
+Cowboy Bebop,43
+Code Geass: Hangyaku no Lelouch,29
+Kimi no Na wa.,10
+
+Qc 10
+
+Berapa rata-rata skor rating dan total anime yang tercatat untuk masing-masing studio animasi?
+
+PREFIX : <http://example.org/anime#>
+SELECT ?studio (AVG(?score) AS ?avgScore) (COUNT(?anime) AS ?totalAnime) WHERE {
+    ?anime :producedByStudio ?studio ;
+           :ratingScore ?score .
+} GROUP BY ?studio
+
+studio,avgScore,totalAnime
+http://example.org/anime#studioSunrise,8.725,2
+http://example.org/anime#studioBones,8.865,2
+http://example.org/anime#studioMappa,8.575,2
+http://example.org/anime#studioCloverWorks,8.79,1
+http://example.org/anime#studioWit,8.4825,4
+http://example.org/anime#studioMadhouse,8.73,5
+http://example.org/anime#studioToei,7.97,1
+http://example.org/anime#studioKyoAni,8.675,2
+
+
+Query 11
+
+Konstruksi Subgraf Anime Unggulan (Skor ≥ 9.0)
+
+PREFIX : <http://example.org/anime#>
+CONSTRUCT {
+    ?anime :hasTitle ?title ;
+           :producedByStudio ?studio ;
+           :ratingScore ?score .
+} WHERE {
+    ?anime :hasTitle ?title ;
+           :producedByStudio ?studio ;
+           :ratingScore ?score .
+    FILTER(?score >= 9.0)
+}
+
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+	xmlns="http://example.org/anime#"
+	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+	xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+	xmlns:rdf4j="http://rdf4j.org/schema/rdf4j#"
+	xmlns:sesame="http://www.openrdf.org/schema/sesame#"
+	xmlns:owl="http://www.w3.org/2002/07/owl#"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+	xmlns:fn="http://www.w3.org/2005/xpath-functions#">
+
+<rdf:Description rdf:about="http://example.org/anime#anime5114">
+	<hasTitle>Fullmetal Alchemist: Brotherhood</hasTitle>
+	<producedByStudio rdf:resource="http://example.org/anime#studioBones"/>
+	<ratingScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.10</ratingScore>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://example.org/anime#anime9253">
+	<hasTitle>Steins;Gate</hasTitle>
+	<producedByStudio rdf:resource="http://example.org/anime#studioMadhouse"/>
+	<ratingScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.07</ratingScore>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://example.org/anime#anime11061">
+	<hasTitle>Hunter x Hunter (2011)</hasTitle>
+	<producedByStudio rdf:resource="http://example.org/anime#studioMadhouse"/>
+	<ratingScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.04</ratingScore>
+</rdf:Description>
+
+</rdf:RDF>
+
+query 12
+
+Penambahan Dua Instansiasi Kelas yang Terhubung
+
+PREFIX : <http://example.org/anime#>
+INSERT DATA {
+    :studioWhiteFox a :studio .
+    :anime39587 a :tvSeries ;
+        :animeId 39587 ;
+        :hasTitle "Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season" ;
+        :ratingScore 8.33 ;
+        :producedByStudio :studioWhiteFox .
+}
+
+Added 6 statements. Query took 0.2s, moments ago.
+
+PREFIX : <http://example.org/anime#>
+SELECT ?anime ?title ?score ?studio
+WHERE {
+    ?anime a :tvSeries ;
+           :animeId 39587 ;
+           :hasTitle ?title ;
+           :ratingScore ?score ;
+           :producedByStudio ?studio .
+}
+
+anime,title,score,studio
+http://example.org/anime#anime39587,Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season,8.33,http://example.org/anime#studioWhiteFox
+
+
+Queri 13
+
+Penghapusan Hasil Input Kueri 12
+
+PREFIX : <http://example.org/anime#>
+DELETE { ?anime ?p ?o . }
+WHERE {
+    ?anime a :tvSeries ;
+           :animeId ?id ;
+           ?p ?o .
+    FILTER(?id = 39587)
+}
+
+Removed 5 statements. Query took 0.2s, moments ago.
+
+PREFIX : <http://example.org/anime#>
+SELECT ?anime ?title ?score ?studio
+WHERE {
+    ?anime a :tvSeries ;
+           :animeId 39587 ;
+           :hasTitle ?title ;
+           :ratingScore ?score ;
+           :producedByStudio ?studio .
+}
+
+No results. Query took 0.1s, moments ago.
+
+
+Queri 14
+
+Deskripsi Lengkap Entitas Anime Spesifik
+
+PREFIX : <http://example.org/anime#>
+DESCRIBE :anime44511
+
+subject,"predicate","object"
+http://example.org/anime#anime44511,"http://www.w3.org/1999/02/22-rdf-syntax-ns#type","http://www.w3.org/2000/01/rdf-schema#Resource"
+http://example.org/anime#anime44511,"http://www.w3.org/1999/02/22-rdf-syntax-ns#type","http://example.org/anime#anime"
+http://example.org/anime#anime44511,"http://www.w3.org/1999/02/22-rdf-syntax-ns#type","http://example.org/anime#tvSeries"
+http://example.org/anime#anime44511,"http://example.org/anime#duration","24 min per ep"
+http://example.org/anime#anime44511,"http://example.org/anime#scoreRank","115"
+http://example.org/anime#anime44511,"http://example.org/anime#hasGenre","http://example.org/anime#genreAction"
+http://example.org/anime#anime44511,"http://example.org/anime#hasGenre","http://example.org/anime#genreDrama"
+http://example.org/anime#anime44511,"http://example.org/anime#producedByStudio","http://example.org/anime#studioMappa"
+http://example.org/anime#anime44511,"http://example.org/anime#licensedBy","http://example.org/anime#agentCrunchyroll"
+http://example.org/anime#anime44511,"http://example.org/anime#hasSong","http://example.org/anime#songKickBack"
+http://example.org/anime#anime44511,"http://example.org/anime#airedInSeason","http://example.org/anime#seasonFall2022"
+http://example.org/anime#anime44511,"http://example.org/anime#hasCharacter","http://example.org/anime#charDenji"
+http://example.org/anime#anime44511,"http://example.org/anime#animeId","44511"
+http://example.org/anime#anime44511,"http://example.org/anime#hasTitle","Chainsaw Man"
+http://example.org/anime#anime44511,"http://example.org/anime#hasEnglishTitle","Chainsaw Man"
+http://example.org/anime#anime44511,"http://example.org/anime#hasOtherTitle","ãƒã‚§ãƒ³ã‚½ãƒ¼ãƒžãƒ³"
+http://example.org/anime#anime44511,"http://example.org/anime#ratingScore","8.53"
+http://example.org/anime#anime44511,"http://example.org/anime#episodeCount","12"
+http://example.org/anime#anime44511,"http://example.org/anime#airedDate","Oct 12, 2022 to Dec 28, 2022"
+http://example.org/anime#anime44511,"http://example.org/anime#airingStatus","Finished Airing"
+http://example.org/anime#anime44511,"http://example.org/anime#sourceMaterial","Manga"
+http://example.org/anime#anime44511,"http://example.org/anime#ageRating","R - 17+ (violence & profanity)"
+http://example.org/anime#anime44511,"http://example.org/anime#popularityRank","15"
+http://example.org/anime#anime44511,"http://example.org/anime#favoritesCount","51200"
+http://example.org/anime#anime44511,"http://example.org/anime#scoredByCount","890000"
+http://example.org/anime#anime44511,"http://example.org/anime#membersCount","1450000"
+
+

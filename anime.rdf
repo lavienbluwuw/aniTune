@@ -1,0 +1,420 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://example.org/anime#"
+     xml:base="http://example.org/anime"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:dcterms="http://purl.org/dc/terms/">
+    <owl:Ontology rdf:about="http://example.org/anime">
+        <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/dc/terms/license -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/anime#airedinseason -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/anime#airedinseason">
+        <owl:inverseOf rdf:resource="http://example.org/anime#hasairedanime"/>
+        <rdfs:domain rdf:resource="http://example.org/anime#anime"/>
+        <rdfs:range rdf:resource="http://example.org/anime#releaseseason"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/anime#creditedto -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/anime#creditedto">
+        <owl:inverseOf rdf:resource="http://example.org/anime#iscreditedin"/>
+        <rdfs:domain rdf:resource="http://example.org/anime#anime"/>
+        <rdfs:range rdf:resource="http://example.org/anime#agent"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/anime#hasairedanime -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/anime#hasairedanime">
+        <rdfs:domain rdf:resource="http://example.org/anime#releaseseason"/>
+        <rdfs:range rdf:resource="http://example.org/anime#anime"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/anime#hascharacter -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/anime#hascharacter">
+        <owl:inverseOf rdf:resource="http://example.org/anime#ischaracterof"/>
+        <rdfs:domain rdf:resource="http://example.org/anime#anime"/>
+        <rdfs:range rdf:resource="http://example.org/anime#character"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/anime#hasgenre -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/anime#hasgenre">
+        <owl:inverseOf rdf:resource="http://example.org/anime#isgenreof"/>
+        <rdfs:domain rdf:resource="http://example.org/anime#anime"/>
+        <rdfs:range rdf:resource="http://example.org/anime#genre"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/anime#hassong -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/anime#hassong">
+        <owl:inverseOf rdf:resource="http://example.org/anime#issongof"/>
+        <rdfs:domain rdf:resource="http://example.org/anime#anime"/>
+        <rdfs:range rdf:resource="http://example.org/anime#animesong"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/anime#ischaracterof -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/anime#ischaracterof">
+        <rdfs:domain rdf:resource="http://example.org/anime#character"/>
+        <rdfs:range rdf:resource="http://example.org/anime#anime"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/anime#iscreditedin -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/anime#iscreditedin">
+        <rdfs:domain rdf:resource="http://example.org/anime#agent"/>
+        <rdfs:range rdf:resource="http://example.org/anime#anime"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/anime#isgenreof -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/anime#isgenreof">
+        <rdfs:domain rdf:resource="http://example.org/anime#genre"/>
+        <rdfs:range rdf:resource="http://example.org/anime#anime"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/anime#issongof -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/anime#issongof">
+        <rdfs:domain rdf:resource="http://example.org/anime#animesong"/>
+        <rdfs:range rdf:resource="http://example.org/anime#anime"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/anime#performedby -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/anime#performedby">
+        <owl:inverseOf rdf:resource="http://example.org/anime#performs"/>
+        <rdfs:domain rdf:resource="http://example.org/anime#animesong"/>
+        <rdfs:range rdf:resource="http://example.org/anime#musicartist"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/anime#performs -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/anime#performs">
+        <rdfs:domain rdf:resource="http://example.org/anime#musicartist"/>
+        <rdfs:range rdf:resource="http://example.org/anime#animesong"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/anime#produced -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/anime#produced">
+        <owl:inverseOf rdf:resource="http://example.org/anime#producedbystudio"/>
+        <rdfs:domain rdf:resource="http://example.org/anime#studio"/>
+        <rdfs:range rdf:resource="http://example.org/anime#anime"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/anime#producedbystudio -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/anime#producedbystudio">
+        <rdfs:domain rdf:resource="http://example.org/anime#anime"/>
+        <rdfs:range rdf:resource="http://example.org/anime#studio"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/anime#voicedby -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/anime#voicedby">
+        <owl:inverseOf rdf:resource="http://example.org/anime#voices"/>
+        <rdfs:domain rdf:resource="http://example.org/anime#character"/>
+        <rdfs:range rdf:resource="http://example.org/anime#voiceactor"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/anime#voices -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/anime#voices">
+        <rdfs:domain rdf:resource="http://example.org/anime#voiceactor"/>
+        <rdfs:range rdf:resource="http://example.org/anime#character"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/anime#agerating -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/anime#agerating">
+        <rdfs:domain rdf:resource="http://example.org/anime#anime"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/anime#episodecount -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/anime#episodecount">
+        <rdfs:domain rdf:resource="http://example.org/anime#anime"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/anime#hasenglishtitle -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/anime#hasenglishtitle">
+        <rdfs:domain rdf:resource="http://example.org/anime#anime"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/anime#hastitle -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/anime#hastitle">
+        <rdfs:domain rdf:resource="http://example.org/anime#anime"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/anime#popularityrank -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/anime#popularityrank">
+        <rdfs:domain rdf:resource="http://example.org/anime#anime"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/anime#ratingscore -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/anime#ratingscore">
+        <rdfs:domain rdf:resource="http://example.org/anime#anime"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/anime#songtitle -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/anime#songtitle">
+        <rdfs:domain rdf:resource="http://example.org/anime#animesong"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/anime#viewcount -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/anime#viewcount">
+        <rdfs:domain rdf:resource="http://example.org/anime#animesong"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/anime#agent -->
+
+    <owl:Class rdf:about="http://example.org/anime#agent">
+        <owl:disjointWith rdf:resource="http://example.org/anime#anime"/>
+        <owl:disjointWith rdf:resource="http://example.org/anime#animesong"/>
+        <owl:disjointWith rdf:resource="http://example.org/anime#character"/>
+        <owl:disjointWith rdf:resource="http://example.org/anime#genre"/>
+        <owl:disjointWith rdf:resource="http://example.org/anime#releaseseason"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/anime#anime -->
+
+    <owl:Class rdf:about="http://example.org/anime#anime">
+        <owl:disjointWith rdf:resource="http://example.org/anime#animesong"/>
+        <owl:disjointWith rdf:resource="http://example.org/anime#character"/>
+        <owl:disjointWith rdf:resource="http://example.org/anime#genre"/>
+        <owl:disjointWith rdf:resource="http://example.org/anime#releaseseason"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/anime#animemovie -->
+
+    <owl:Class rdf:about="http://example.org/anime#animemovie">
+        <rdfs:subClassOf rdf:resource="http://example.org/anime#anime"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/anime#animesong -->
+
+    <owl:Class rdf:about="http://example.org/anime#animesong">
+        <owl:disjointWith rdf:resource="http://example.org/anime#character"/>
+        <owl:disjointWith rdf:resource="http://example.org/anime#genre"/>
+        <owl:disjointWith rdf:resource="http://example.org/anime#releaseseason"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/anime#character -->
+
+    <owl:Class rdf:about="http://example.org/anime#character">
+        <owl:disjointWith rdf:resource="http://example.org/anime#genre"/>
+        <owl:disjointWith rdf:resource="http://example.org/anime#releaseseason"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/anime#endingtheme -->
+
+    <owl:Class rdf:about="http://example.org/anime#endingtheme">
+        <rdfs:subClassOf rdf:resource="http://example.org/anime#animesong"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/anime#genre -->
+
+    <owl:Class rdf:about="http://example.org/anime#genre">
+        <owl:disjointWith rdf:resource="http://example.org/anime#releaseseason"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/anime#insertsong -->
+
+    <owl:Class rdf:about="http://example.org/anime#insertsong">
+        <rdfs:subClassOf rdf:resource="http://example.org/anime#animesong"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/anime#musicartist -->
+
+    <owl:Class rdf:about="http://example.org/anime#musicartist">
+        <rdfs:subClassOf rdf:resource="http://example.org/anime#agent"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/anime#openingtheme -->
+
+    <owl:Class rdf:about="http://example.org/anime#openingtheme">
+        <rdfs:subClassOf rdf:resource="http://example.org/anime#animesong"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/anime#ova -->
+
+    <owl:Class rdf:about="http://example.org/anime#ova">
+        <rdfs:subClassOf rdf:resource="http://example.org/anime#anime"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/anime#releaseseason -->
+
+    <owl:Class rdf:about="http://example.org/anime#releaseseason"/>
+    
+
+
+    <!-- http://example.org/anime#studio -->
+
+    <owl:Class rdf:about="http://example.org/anime#studio">
+        <rdfs:subClassOf rdf:resource="http://example.org/anime#agent"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/anime#tvseries -->
+
+    <owl:Class rdf:about="http://example.org/anime#tvseries">
+        <rdfs:subClassOf rdf:resource="http://example.org/anime#anime"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/anime#voiceactor -->
+
+    <owl:Class rdf:about="http://example.org/anime#voiceactor">
+        <rdfs:subClassOf rdf:resource="http://example.org/anime#agent"/>
+    </owl:Class>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

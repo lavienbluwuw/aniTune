@@ -1,0 +1,241 @@
+@base <http://example.org/animap/> .
+
+@prefix rr:   <http://www.w3.org/ns/r2rml#> .
+@prefix rml:  <http://semweb.mmlab.be/ns/rml#> .
+@prefix ql:   <http://semweb.mmlab.be/ns/ql#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix :     <http://example.org/anime#> .
+
+
+<#AnimeMap> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "anime_main.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+
+    rr:subjectMap [
+        rr:template "http://example.org/anime#anime{anime_id}" ;
+        rr:class :anime
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate rdf:type ;
+        rr:objectMap [
+            rr:template "http://example.org/anime#{class_slug}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate :animeId ;
+        rr:objectMap [ rml:reference "anime_id" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :hasTitle ;
+        rr:objectMap [ rml:reference "Name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :hasEnglishTitle ;
+        rr:objectMap [ rml:reference "English name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :hasOtherTitle ;
+        rr:objectMap [ rml:reference "Other name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :ratingScore ;
+        rr:objectMap [ rml:reference "Score" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :synopsis ;
+        rr:objectMap [ rml:reference "Synopsis" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :episodeCount ;
+        rr:objectMap [ rml:reference "Episodes" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :airedDate ;
+        rr:objectMap [ rml:reference "Aired" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :airingStatus ;
+        rr:objectMap [ rml:reference "Status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :sourceMaterial ;
+        rr:objectMap [ rml:reference "Source" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :duration ;
+        rr:objectMap [ rml:reference "Duration" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :ageRating ;
+        rr:objectMap [ rml:reference "Rating" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :scoreRank ;
+        rr:objectMap [ rml:reference "Rank" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :popularityRank ;
+        rr:objectMap [ rml:reference "Popularity" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :favoritesCount ;
+        rr:objectMap [ rml:reference "Favorites" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :scoredByCount ;
+        rr:objectMap [ rml:reference "Scored By" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :membersCount ;
+        rr:objectMap [ rml:reference "Members" ; rr:datatype xsd:integer ]
+    ] ;
+
+    # Object Property: :airedInSeason (range :releaseSeason)
+    rr:predicateObjectMap [
+        rr:predicate :airedInSeason ;
+        rr:objectMap [
+            rr:template "http://example.org/anime#season{season_slug}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#SeasonMap> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "anime_main.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+    rr:subjectMap [
+        rr:template "http://example.org/anime#season{season_slug}" ;
+        rr:class :releaseSeason
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "season_label" ; rr:datatype xsd:string ]
+    ] .
+
+<#AnimeGenreRelation> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "anime_genres.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+    rr:subjectMap [
+        rr:template "http://example.org/anime#anime{anime_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :hasGenre ;
+        rr:objectMap [
+            rr:template "http://example.org/anime#genre{slug}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#GenreMap> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "anime_genres.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+    rr:subjectMap [
+        rr:template "http://example.org/anime#genre{slug}" ;
+        rr:class :genre
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "label" ; rr:datatype xsd:string ]
+    ] .
+
+<#AnimeStudioRelation> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "anime_studios.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+    rr:subjectMap [
+        rr:template "http://example.org/anime#anime{anime_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :producedByStudio ;
+        rr:objectMap [
+            rr:template "http://example.org/anime#studio{slug}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#StudioMap> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "anime_studios.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+    rr:subjectMap [
+        rr:template "http://example.org/anime#studio{slug}" ;
+        rr:class :studio
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "label" ; rr:datatype xsd:string ]
+    ] .
+
+<#AnimeProducerRelation> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "anime_producers.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+    rr:subjectMap [
+        rr:template "http://example.org/anime#anime{anime_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :hasProducer ;
+        rr:objectMap [
+            rr:template "http://example.org/anime#producer{slug}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#ProducerMap> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "anime_producers.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+    rr:subjectMap [
+        rr:template "http://example.org/anime#producer{slug}" ;
+        rr:class :producer
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "label" ; rr:datatype xsd:string ]
+    ] .
+
+<#AnimeLicensorRelation> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "anime_licensors.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+    rr:subjectMap [
+        rr:template "http://example.org/anime#anime{anime_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate :licensedBy ;
+        rr:objectMap [
+            rr:template "http://example.org/anime#licensor{slug}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#LicensorMap> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "anime_licensors.csv" ;
+        rml:referenceFormulation ql:CSV
+    ] ;
+    rr:subjectMap [
+        rr:template "http://example.org/anime#licensor{slug}" ;
+        rr:class :licensor
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rml:reference "label" ; rr:datatype xsd:string ]
+    ] .
